@@ -1,0 +1,180 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#space {
+  width: 100%;
+  height: 660px;
+  background: radial-gradient(ellipse at 40% 25%, #0e082e 0%, #05010f 75%);
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+/* ── Stars ─────────────────────────────────────── */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 0.08;
+    transform: scale(0.25);
+  }
+  70% {
+    opacity: 0.95;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes sparkRay {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  35%,
+  65% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+.star-wrap {
+  position: absolute;
+}
+
+.star-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle var(--dur) var(--del) infinite ease-in-out;
+}
+
+.star-ray {
+  position: absolute;
+  animation: sparkRay var(--dur) var(--del) infinite ease-in-out;
+}
+
+/* ── Clouds ─────────────────────────────────────── */
+@keyframes cloudDrift {
+  from {
+    transform: translateX(-220px);
+  }
+  to {
+    transform: translateX(900px);
+  }
+}
+
+.cloud {
+  position: absolute;
+  animation: cloudDrift var(--cd) var(--cdel) infinite linear;
+}
+
+.cloud svg {
+  opacity: 0.13;
+}
+
+/* ── Moon ─────────────────────────────────────── */
+@keyframes moonGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 16px #ffe84a) drop-shadow(0 0 36px #ffcc00);
+  }
+  50% {
+    filter: drop-shadow(0 0 34px #ffe84a) drop-shadow(0 0 72px #ffcc00)
+      drop-shadow(0 0 110px #ff9900);
+  }
+}
+
+.moon-wrap {
+  position: absolute;
+  animation: moonGlow 2.6s infinite ease-in-out;
+}
+
+/* ── Mars ─────────────────────────────────────── */
+@keyframes marsFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.mars-wrap {
+  position: absolute;
+  animation: marsFloat 3.8s infinite ease-in-out;
+}
+
+/* ── Rocket flame ─────────────────────────────── */
+@keyframes flame {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 1;
+  }
+  25% {
+    transform: scaleY(1.45) scaleX(0.72);
+    opacity: 0.82;
+  }
+  50% {
+    transform: scaleY(0.82) scaleX(1.28);
+    opacity: 1;
+  }
+  75% {
+    transform: scaleY(1.35) scaleX(0.78);
+    opacity: 0.88;
+  }
+}
+
+.flame-anim {
+  animation: flame 0.15s infinite linear;
+  transform-origin: top center;
+}
+
+/* ── Explosion ────────────────────────────────── */
+@keyframes particleExplode {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.08);
+  }
+}
+
+@keyframes flashBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(2);
+  }
+  55% {
+    opacity: 0.85;
+    transform: scale(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+.burst {
+  animation: flashBurst 0.8s forwards ease-out;
+  position: absolute;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  animation: particleExplode var(--pdur) var(--pdel) forwards ease-out;
+}
